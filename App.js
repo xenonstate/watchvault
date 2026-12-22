@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { StatusBar } from 'expo-status-bar';
 import { Platform } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import AppNavigator from './src/navigation/AppNavigator';
 import { initTheme, registerThemeListener } from './src/theme/colors';
 import { registerForPushNotificationsAsync } from './src/services/notifications';
@@ -31,6 +32,9 @@ export default function App() {
   const [themeVersion, setThemeVersion] = useState(0);
 
   useEffect(() => {
+    // İkon fontunu başlangıçta yükle
+    Ionicons.loadFont().catch(() => {});
+
     // Uygulama başlangıcında AsyncStorage'dan temayı yükle
     initTheme();
 
