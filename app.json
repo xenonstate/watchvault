@@ -1,0 +1,35 @@
+{
+  "expo": {
+    "name": "WatchVault",
+    "slug": "film_dizi_kaydedici",
+    "experiments": {
+      "baseUrl": "/watchvault"
+    },
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "dizi55.arsiv",
+      "googleServicesFile": "./google-services.json",
+      "adaptiveIcon": {
+        "backgroundColor": "#06060A",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "fe8eaa3d-8d2a-461b-853a-05efd8815dad"
+      }
+    },
+    "owner": "xenon_state"
+  }
+}
