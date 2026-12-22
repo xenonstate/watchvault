@@ -11,7 +11,6 @@ import {
   Platform, 
   Alert,
   TextInput,
-  FlatList,
   ActivityIndicator
 } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -228,27 +227,29 @@ const AddScreen = ({ navigation }) => {
       {searchLoading ? (
         <ActivityIndicator size="large" color={colors.primary} style={{ marginTop: 20 }} />
       ) : (
-        <FlatList
-          data={searchResults}
-          keyExtractor={(item) => item.id.toString()}
-          scrollEnabled={false}
-          renderItem={({ item }) => (
-            <TouchableOpacity style={styles.tmdbResultCard} onPress={() => handleSelectTMDBResult(item)}>
-              <Image 
-                source={{ uri: item.poster_path ? getImageUrl(item.poster_path) : 'https://via.placeholder.com/150' }} 
+        <View>
+          {searchResults.map((item) => (
+            <TouchableOpacity
+              key={item.id.toString()}
+              style={styles.tmdbResultCard}
+              onPress={() => handleSelectTMDBResult(item)}
+              activeOpacity={0.75}
+            >
+              <Image
+                source={{ uri: item.poster_path ? getImageUrl(item.poster_path) : 'https://via.placeholder.com/150' }}
                 style={styles.tmdbResultImage}
               />
               <View style={styles.tmdbResultInfo}>
                 <Text style={styles.tmdbResultTitle}>{item.title || item.name}</Text>
                 <Text style={styles.tmdbResultYear}>
-                  {(item.release_date || item.first_air_date || 'Bilinmiyor').substring(0,4)}
+                  {(item.release_date || item.first_air_date || 'Bilinmiyor').substring(0, 4)}
                 </Text>
                 <Text style={styles.tmdbResultDesc} numberOfLines={2}>{item.overview}</Text>
               </View>
               <Ionicons name="add-circle" size={28} color={colors.primary} />
             </TouchableOpacity>
-          )}
-        />
+          ))}
+        </View>
       )}
     </View>
   );
@@ -256,7 +257,7 @@ const AddScreen = ({ navigation }) => {
   return (
     <SafeAreaView style={styles.container}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={styles.keyboardView}>
-        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false}>
+        <ScrollView contentContainerStyle={styles.scrollContent} showsVerticalScrollIndicator={false} keyboardShouldPersistTaps="handled">
           <Text style={styles.sectionTitle}>Yeni Yapım Ekle</Text>
 
           {/* TABLAR */}
@@ -481,7 +482,7 @@ const styles = StyleSheet.create({
     ...Platform.select({ web: { maxWidth: 720, alignSelf: 'center' } })
   },
   keyboardView: { flex: 1 },
-  scrollContent: { padding: layout.spacing.md, paddingBottom: 50 },
+  scrollContent: { padding: layout.spacing.md, paddingBottom: 110 },
   sectionTitle: {
     fontSize: 24, fontWeight: '900', color: colors.text,
     marginBottom: 8, letterSpacing: 0.5,
