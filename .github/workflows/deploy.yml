@@ -31,7 +31,7 @@ jobs:
         run: npm ci
 
       - name: Export Expo web bundle
-        run: npx expo export -p web && touch dist/.nojekyll
+        run: npx expo export -p web && touch dist/.nojekyll && cp dist/index.html dist/404.html
         env:
           EXPO_PUBLIC_FIREBASE_API_KEY: ${{ secrets.EXPO_PUBLIC_FIREBASE_API_KEY }}
           EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ secrets.EXPO_PUBLIC_FIREBASE_AUTH_DOMAIN }}

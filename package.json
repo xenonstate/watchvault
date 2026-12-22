@@ -28,7 +28,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
-    "predeploy": "npx expo export -p web && node -e \"require('fs').writeFileSync('dist/.nojekyll', '')\"",
+    "predeploy": "npx expo export -p web && node -e \"const fs=require('fs'); fs.writeFileSync('dist/.nojekyll',''); fs.copyFileSync('dist/index.html','dist/404.html');\"",
     "deploy": "gh-pages -t -d dist"
   },
   "private": true,
